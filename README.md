@@ -1,6 +1,7 @@
 <div align="center">
   <img src="frontend/public/logo.jpg" alt="TECHBOY AI Logo" width="100" style="border-radius: 24px;" />
   <h1>TECHBOY AI</h1>
+  <p><em>"Your Intelligent Desktop Companion — Built for Speed, Style & Real-World Action."</em></p>
   <p><strong>Personal AI Companion — Native Windows Desktop Application</strong></p>
 
   <p>
