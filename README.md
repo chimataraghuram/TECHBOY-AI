@@ -59,7 +59,40 @@ Instead of a web-only demo, **TECHBOY AI** is packaged as a standalone, download
 
 ---
 
-## 5. Quick Start (Local Development)
+## 5. Project Structure
+
+```text
+TECHBOY-AI/
+├── backend/                  # FastAPI + Gemini + Gmail/Telegram + MongoDB
+│   ├── app/
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   └── .env.example
+├── frontend/                 # React 19 + Vite 6 + Electron Desktop App
+│   ├── electron/             # Electron main.cjs & preload.cjs
+│   ├── components/           # Sidebar, ChatInput, ChatMessage, SettingsModal, SplashScreen
+│   ├── services/             # apiClient, aiService, chatService
+│   ├── public/               # App icons & static assets
+│   ├── App.tsx
+│   ├── index.html
+│   └── package.json
+├── docker-compose.yml
+└── README.md
+```
+
+---
+
+## 6. Future Roadmap
+
+- [ ] **System Tray & Global Shortcut** (`Ctrl+Space` to summon TECHBOY AI anywhere on Windows)
+- [ ] **Local Offline Mode** (optional local LLM fallback)
+- [ ] **Voice Wake Word & Hands-Free Mode**
+- [ ] **Auto-Updater** for seamless Windows `.exe` updates
+- [ ] **Plugin System** for custom user workflows and desktop automations
+
+---
+
+## 7. Quick Start (Local Development)
 
 ### Backend
 ```bash
@@ -86,7 +119,7 @@ npm run electron:build
 
 ---
 
-## 6. Contributing
+## 8. Contributing
 
 ### Everyone Is Welcome!
 
@@ -113,7 +146,7 @@ Check existing [Issues](https://github.com/chimataraghuram/TECHBOY-AI/issues) or
 
 ---
 
-## 7. License (Strict — No Unauthorized Copying)
+## 9. License (Strict — No Unauthorized Copying)
 
 **All Rights Reserved.**
 
@@ -122,7 +155,7 @@ Check existing [Issues](https://github.com/chimataraghuram/TECHBOY-AI/issues) or
 
 ---
 
-## 8. Developer
+## 10. Developer
 
 <div align="center">
   <img src="https://github.com/chimataraghuram.png" width="110" style="border-radius: 16px;" alt="Chimata Raghu Ram" />
