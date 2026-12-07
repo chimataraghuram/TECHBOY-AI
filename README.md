@@ -1,4 +1,4 @@
-# TECHBOY AI - Cloud-Native AI Agent Platform
+# TECHBOY AI - Personal AI Companion
 
 A modern AI task automation assistant inspired by ChatGPT-style interfaces, focused on real-world task execution and conversational workflows.
 

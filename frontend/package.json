@@ -2,7 +2,7 @@
   "name": "techboy-ai",
   "private": true,
   "version": "1.0.0",
-  "description": "Premium Personal AI Chatbot & Portfolio Assistant with Sunset Glassmorphism Design - Designed & Developed by Chimata Raghu Ram",
+  "description": "TECHBOY AI - Personal AI Companion & Desktop Assistant",
   "author": "Chimata Raghu Ram <chimataraghuram@github>",
   "license": "UNLICENSED",
   "main": "electron/main.cjs",
