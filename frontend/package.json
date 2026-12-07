@@ -5,11 +5,14 @@
   "description": "Premium Personal AI Chatbot & Portfolio Assistant with Sunset Glassmorphism Design - Designed & Developed by Chimata Raghu Ram",
   "author": "Chimata Raghu Ram <chimataraghuram@github>",
   "license": "UNLICENSED",
+  "main": "electron/main.cjs",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "electron:dev": "electron . --dev",
+    "electron:build": "npm run build && electron-builder --win",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
   },
@@ -24,8 +27,26 @@
   "devDependencies": {
     "@types/node": "^22.14.0",
     "@vitejs/plugin-react": "^5.0.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
     "gh-pages": "^6.3.0",
     "typescript": "~5.8.2",
     "vite": "^6.2.0"
+  },
+  "build": {
+    "appId": "com.techboy.ai",
+    "productName": "TECHBOY AI",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ]
+    }
   }
 }

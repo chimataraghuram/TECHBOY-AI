@@ -17,6 +17,7 @@ import TypingIndicator from './components/TypingIndicator';
 import ChatInput from './components/ChatInput';
 import Sidebar from './components/Sidebar';
 import AuthModal from './components/AuthModal';
+import SettingsModal from './components/SettingsModal';
 import { getToken, removeToken, apiRequest } from './services/apiClient';
 import {
   Menu,
@@ -35,6 +36,7 @@ const App: React.FC = () => {
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [token, setTokenState] = useState<string | null>(getToken());
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -247,12 +249,7 @@ const App: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* 🔐 Auth Modal Overlay */}
-      <AnimatePresence>
-        {!token && !showSplash && (
-          <AuthModal onAuthSuccess={handleAuthSuccess} />
-        )}
-      </AnimatePresence>
+      {/* 🔐 Auth Modal Overlay (disabled for direct entry) */}
 
       {/* 🔮 SIDEBAR COMPONENT */}
       <Sidebar
@@ -265,6 +262,13 @@ const App: React.FC = () => {
         onDeleteSession={handleDeleteSession}
         onRenameSession={handleRenameSession}
         onOpen={() => setIsSidebarOpen(true)}
+        onOpenSettings={() => setIsSettingsOpen(true)}
+      />
+
+      {/* ⚙️ Settings Modal (ChatGPT / Gemini Style) */}
+      <SettingsModal
+        isOpen={isSettingsOpen}
+        onClose={() => setIsSettingsOpen(false)}
       />
 
       {/* 🗨️ MAIN CHAT */}

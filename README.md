@@ -37,11 +37,12 @@ Frontend (React + Vite) → FastAPI Backend → Agent Orchestrator → Gemini AP
 4. `python -m uvicorn app.main:app --reload`
 *Or use Docker: `docker-compose up -d` from the root directory.*
 
-### Frontend
-1. Make sure `backend` is running on `http://localhost:8000`
+### Frontend (Native Windows Desktop App)
+1. Make sure `backend` is running on `http://localhost:8000` (or configured via `VITE_API_URL`)
 2. `cd frontend`
 3. `npm install`
-4. `npm run dev`
+4. Run in development mode: `npm run electron:dev` (with `npm run dev` running)
+5. Build downloadable Windows `.exe`: `npm run electron:build` (outputs `frontend/release/TECHBOY AI 1.0.0.exe`)
 
 ## Deployment
 The backend is ready to be deployed via Docker to AWS EC2, Render, or any VPS.

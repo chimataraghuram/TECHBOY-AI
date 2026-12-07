@@ -48,3 +48,6 @@ models.json
 # Environment Secrets
 .env.local
 .env.*.local
+
+# Electron build output
+frontend/release/

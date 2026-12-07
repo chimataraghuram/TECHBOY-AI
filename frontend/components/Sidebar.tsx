@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { MessageSquarePlus, History, ExternalLink, X, Circle, PanelLeft, MoreVertical, Edit2, Trash2 } from 'lucide-react';
+import { MessageSquarePlus, History, X, PanelLeft, MoreVertical, Edit2, Trash2, Settings } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChatSession } from '../types';
 import { PORTFOLIO_URL } from '../constants';
@@ -45,6 +45,7 @@ interface SidebarProps {
     onDeleteSession: (id: string) => void;
     onRenameSession: (id: string, newTitle: string) => void;
     onOpen: () => void;
+    onOpenSettings: () => void;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -56,7 +57,8 @@ const Sidebar: React.FC<SidebarProps> = ({
     onSwitchSession,
     onDeleteSession,
     onRenameSession,
-    onOpen
+    onOpen,
+    onOpenSettings
 }) => {
     const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
     const [editingSessionId, setEditingSessionId] = useState<string | null>(null);
@@ -179,46 +181,25 @@ const Sidebar: React.FC<SidebarProps> = ({
                             )}
 
                             {/* Branding */}
-                            <div className={`flex flex-col transition-all duration-300 ${isOpen ? 'items-start pl-1' : 'items-center'}`}>
-                                {isOpen ? (
-                                    <>
-                                        <h1 className="text-xl font-bold bg-gradient-to-r from-amber-light to-rose-glow bg-clip-text text-transparent whitespace-nowrap overflow-hidden animate-fade-in">
-                                            TECHBOY AI
-                                        </h1>
-                                        <div className="flex items-center gap-1.5 mt-0.5 animate-fade-in" style={{ animationDelay: '100ms' }}>
-                                            <Circle size={8} className="fill-emerald-500 text-emerald-500 animate-pulse-slow" />
-                                            <span className="text-[10px] text-white/90 font-bold uppercase tracking-widest whitespace-nowrap">Neural Sync</span>
-                                        </div>
-                                    </>
-                                ) : (
-                                    <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 shadow-lg">
-                                        <Circle size={10} className="fill-emerald-500 text-emerald-500 animate-pulse-slow" />
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-
-                        {/* 2. New Chat Button */}
-                        <button
-                            onClick={onNewChat}
-                            className={`
-                                jelly-btn flex items-center gap-2 rounded-full text-white font-bold shadow-lg transition-all duration-300 relative group overflow-hidden
-                                ${isOpen ? 'w-full py-4 mb-4 pl-6 justify-start' : 'w-10 h-10 p-0 mb-4 justify-center'}
-                            `}
-                            title={isOpen ? "" : "New Chat"}
-                        >
-                            <MessageSquarePlus size={isOpen ? 20 : 18} className="flex-shrink-0" />
-
-                            <span className={`whitespace-nowrap transition-all duration-300 ease-in-out ${isOpen ? 'opacity-100 translate-x-0 w-auto' : 'opacity-0 -translate-x-4 w-0 absolute'}`}>
-                                New Chat
-                            </span>
-
-                            {!isOpen && (
-                                <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-black/80 text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50">
-                                    New Chat
+                            {isOpen && (
+                                <div className="flex flex-col transition-all duration-300 items-start pl-1">
+                                    <h1 className="text-xl font-bold bg-gradient-to-r from-amber-light to-rose-glow bg-clip-text text-transparent whitespace-nowrap overflow-hidden animate-fade-in">
+                                        TECHBOY AI
+                                    </h1>
                                 </div>
                             )}
-                        </button>
+                        </div>
+
+                        {/* 2. New Chat Button (Expanded Mode Only) */}
+                        {isOpen && (
+                            <button
+                                onClick={onNewChat}
+                                className="jelly-btn flex items-center gap-2 rounded-2xl text-white font-bold shadow-lg transition-all duration-300 relative group overflow-hidden w-full py-3.5 mb-4 pl-5 justify-start"
+                            >
+                                <MessageSquarePlus size={18} className="flex-shrink-0" />
+                                <span className="whitespace-nowrap">New Chat</span>
+                            </button>
+                        )}
 
                         {/* 3. Session List - Scrollable Area */}
                         {isOpen ? (
@@ -326,30 +307,32 @@ const Sidebar: React.FC<SidebarProps> = ({
                         )}
                     </div>
 
-                    {/* BOTTOM SECTION: Portfolio */}
-                    <div className={`mt-auto pt-6 border-t border-white/5 transition-all duration-300 ${isOpen ? 'w-full' : 'flex justify-center'}`}>
-                        <a
-                            href={PORTFOLIO_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                    {/* BOTTOM SECTION: Settings */}
+                    <div className={`mt-auto pt-4 border-t border-white/10 transition-all duration-300 ${isOpen ? 'w-full' : 'flex justify-center'}`}>
+                        <button
+                            onClick={onOpenSettings}
                             className={`
-                                flex items-center rounded-full transition-all duration-300 relative group overflow-hidden shadow-lg hover:shadow-[0_0_25px_rgba(255,154,60,0.6)]
+                                flex items-center rounded-2xl transition-all duration-300 relative group overflow-hidden
+                                bg-gradient-to-r from-amber-glow/20 to-rose-glow/15 hover:from-amber-glow/35 hover:to-rose-glow/25
+                                backdrop-blur-md border border-amber-glow/30 text-amber-light shadow-[0_8px_24px_rgba(255,154,60,0.18)]
                                 ${isOpen
-                                    ? 'w-full jelly-btn gap-3 px-5 py-4 text-white font-bold text-sm justify-start pl-6'
-                                    : 'w-10 h-10 flex items-center justify-center jelly-btn text-white'}
+                                    ? 'w-full gap-3 px-4 py-3.5 font-semibold text-sm justify-start'
+                                    : 'w-10 h-10 justify-center'}
                             `}
+                            title={isOpen ? "" : "Settings"}
                         >
-                            <span className={`whitespace-nowrap transition-all duration-300 ease-in-out ${isOpen ? 'opacity-100 translate-x-0 w-auto' : 'opacity-0 -translate-x-4 w-0 absolute'}`}>
-                                Developer Portfolio
-                            </span>
+                            <Settings size={18} className="flex-shrink-0" />
+                            {isOpen && (
+                                <span className="whitespace-nowrap">Settings</span>
+                            )}
 
                             {/* Tooltip */}
                             {!isOpen && (
-                                <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-black/80 text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50">
-                                    Developer Portfolio
+                                <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2.5 py-1 bg-black/85 border border-white/10 text-white text-[11px] rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50">
+                                    Settings
                                 </div>
                             )}
-                        </a>
+                        </button>
                     </div>
                 </div>
             </motion.aside >

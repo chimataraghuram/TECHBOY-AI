@@ -17,9 +17,9 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isLast, isLoading })
 
   return (
     <motion.div 
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, type: "spring", stiffness: 250, damping: 25 }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
       className={`flex w-full ${isUser ? 'justify-end' : 'justify-start'} group`}
     >
       <div className={`flex w-full max-w-4xl gap-2.5 sm:gap-4 ${isUser ? 'flex-row-reverse' : 'flex-row'} items-start`}>
@@ -28,7 +28,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isLast, isLoading })
         <div className="flex-shrink-0 mt-0.5 sm:mt-1 group-hover:scale-110 transition-transform duration-300">
           <div className={`
             w-8 h-8 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full flex items-center justify-center
-            transition-all duration-300 border backdrop-blur-3xl shadow-2xl overflow-hidden
+            transition-all duration-200 border backdrop-blur-md shadow-lg overflow-hidden
             ${isUser
               ? 'bg-rose-glow/20 border-rose-glow/40 shadow-[0_0_15px_rgba(255,77,109,0.15)]'
               : isError

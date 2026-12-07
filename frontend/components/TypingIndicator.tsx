@@ -11,7 +11,7 @@ const TypingIndicator: React.FC = () => {
         <div className="flex justify-center pt-2">
           <div className="
             flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center
-            transition-all duration-300 border backdrop-blur-3xl shadow-2xl overflow-hidden
+            transition-all duration-200 border backdrop-blur-md shadow-lg overflow-hidden
             liquid-glass border-white/30 shadow-[0_0_20px_rgba(255,154,60,0.2)]
           ">
             <img
