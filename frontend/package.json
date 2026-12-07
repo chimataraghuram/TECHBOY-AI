@@ -12,9 +12,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "electron:dev": "electron . --dev",
-    "electron:build": "npm run build && electron-builder --win",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "electron:build": "npm run build && electron-builder --win"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
