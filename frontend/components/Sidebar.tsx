@@ -148,10 +148,12 @@ const Sidebar: React.FC<SidebarProps> = ({
                 transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 className={`
                     fixed inset-y-0 left-0 z-50 h-full sidebar-glass overflow-hidden will-change-[width,transform]
-                    lg:relative lg:z-auto border-r border-white/5
+                    rounded-r-3xl lg:rounded-3xl lg:my-3 lg:ml-3 lg:h-[calc(100%-1.5rem)]
+                    border border-amber-glow/25
+                    lg:relative lg:z-auto
                     ${isOpen
                         ? 'translate-x-0 w-[280px]'
-                        : '-translate-x-full lg:translate-x-0 lg:w-[70px]'}
+                        : '-translate-x-full lg:translate-x-0 lg:w-[72px]'}
                 `}
             >
                 <div className={`flex flex-col h-full ${isOpen ? 'p-6' : 'p-2 py-4 items-center'} justify-between`}>
@@ -192,13 +194,16 @@ const Sidebar: React.FC<SidebarProps> = ({
 
                         {/* 2. New Chat Button (Expanded Mode Only) */}
                         {isOpen && (
-                            <button
+                            <motion.button
+                                whileHover={{ scale: 1.02, y: -1 }}
+                                whileTap={{ scale: 0.97 }}
+                                transition={{ type: "spring", stiffness: 400, damping: 25 }}
                                 onClick={onNewChat}
                                 className="jelly-btn flex items-center gap-2 rounded-2xl text-white font-bold shadow-lg transition-all duration-300 relative group overflow-hidden w-full py-3.5 mb-4 pl-5 justify-start"
                             >
                                 <MessageSquarePlus size={18} className="flex-shrink-0" />
                                 <span className="whitespace-nowrap">New Chat</span>
-                            </button>
+                            </motion.button>
                         )}
 
                         {/* 3. Session List - Scrollable Area */}
@@ -309,7 +314,10 @@ const Sidebar: React.FC<SidebarProps> = ({
 
                     {/* BOTTOM SECTION: Settings */}
                     <div className={`mt-auto pt-4 border-t border-white/10 transition-all duration-300 ${isOpen ? 'w-full' : 'flex justify-center'}`}>
-                        <button
+                        <motion.button
+                            whileHover={{ scale: 1.03 }}
+                            whileTap={{ scale: 0.96 }}
+                            transition={{ type: "spring", stiffness: 400, damping: 25 }}
                             onClick={onOpenSettings}
                             className={`
                                 flex items-center rounded-2xl transition-all duration-300 relative group overflow-hidden
@@ -317,22 +325,22 @@ const Sidebar: React.FC<SidebarProps> = ({
                                 backdrop-blur-md border border-amber-glow/30 text-amber-light shadow-[0_8px_24px_rgba(255,154,60,0.18)]
                                 ${isOpen
                                     ? 'w-full gap-3 px-4 py-3.5 font-semibold text-sm justify-start'
-                                    : 'w-10 h-10 justify-center'}
+                                    : 'w-11 h-11 justify-center rounded-2xl'}
                             `}
                             title={isOpen ? "" : "Settings"}
                         >
-                            <Settings size={18} className="flex-shrink-0" />
+                            <Settings size={18} className="flex-shrink-0 group-hover:rotate-45 transition-transform duration-300" />
                             {isOpen && (
                                 <span className="whitespace-nowrap">Settings</span>
                             )}
 
                             {/* Tooltip */}
                             {!isOpen && (
-                                <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2.5 py-1 bg-black/85 border border-white/10 text-white text-[11px] rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50">
+                                <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2.5 py-1 bg-black/85 border border-white/10 text-white text-[11px] rounded-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50">
                                     Settings
                                 </div>
                             )}
-                        </button>
+                        </motion.button>
                     </div>
                 </div>
             </motion.aside >
